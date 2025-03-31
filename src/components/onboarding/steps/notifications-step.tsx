@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { BellIcon } from "lucide-react";
 import { NotificationsService } from "../../../lib/notification";
@@ -55,7 +54,7 @@ export default function NotificationsStep() {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-water-100 dark:bg-water-900">
           <BellIcon className="h-6 w-6 text-water-500" />
         </div>
-        <CardTitle>Rappels d'hydratation</CardTitle>
+        <CardTitle>Rappels d&apos;hydratation</CardTitle>
         <CardDescription>
           Configurez vos rappels pour ne jamais oublier de boire
         </CardDescription>

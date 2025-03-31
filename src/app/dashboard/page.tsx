@@ -1,6 +1,5 @@
 "use client";
 
-import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { useEffect, useState } from "react";
 import { useUserStore } from "@/store/user-store";
 import { useHydrationStore, HydrationEntry } from "@/store/hydration-store";
@@ -12,12 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -37,13 +30,8 @@ import { AddWater } from "@/components/dashboard/add-water";
 
 export default function Dashboard() {
   const { dailyWaterGoal } = useUserStore();
-  const {
-    todayEntries,
-    todayTotal,
-    removeEntry,
-    getProgress,
-    history,
-  } = useHydrationStore();
+  const { todayEntries, todayTotal, removeEntry, getProgress, history } =
+    useHydrationStore();
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null);
 
   useEffect(() => {
@@ -108,7 +96,7 @@ export default function Dashboard() {
       <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950 dark:to-cyan-950">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center justify-between">
-            <span>Aujourd'hui</span>
+            <span>Aujourd&apos;hui</span>
             <div className="text-sm font-normal text-muted-foreground">
               {new Date().toLocaleDateString("fr-FR", {
                 weekday: "long",
@@ -173,7 +161,7 @@ export default function Dashboard() {
         <TabsList className="grid grid-cols-2">
           <TabsTrigger value="today" className="flex items-center gap-2">
             <Activity className="h-4 w-4" />
-            Aujourd'hui
+            Aujourd&apos;hui
           </TabsTrigger>
           <TabsTrigger value="history" className="flex items-center gap-2">
             <History className="h-4 w-4" />
@@ -185,14 +173,14 @@ export default function Dashboard() {
         <TabsContent value="today" className="pt-4">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Entrées d'aujourd'hui</CardTitle>
+              <CardTitle className="text-lg">Entrées d&apos;aujourd&apos;hui</CardTitle>
             </CardHeader>
             <CardContent>
               {todayEntries.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
-                  Aucune entrée pour aujourd'hui.
+                  Aucune entrée pour aujourd&apos;hui.
                   <br />
-                  Commencez à ajouter de l'eau !
+                  Commencez à ajouter de l&apos;eau !
                 </div>
               ) : (
                 <ScrollArea className="h-64 pr-4">
@@ -296,7 +284,7 @@ export default function Dashboard() {
                 className="w-full flex items-center gap-2"
               >
                 <Calendar className="h-4 w-4" />
-                Voir l'historique complet
+                Voir l&apos;historique complet
               </Button>
             </CardFooter>
           </Card>

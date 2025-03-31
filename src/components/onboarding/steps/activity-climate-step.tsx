@@ -17,12 +17,12 @@ export default function ActivityClimateStep() {
         </div>
         <CardTitle>Activité et environnement</CardTitle>
         <CardDescription>
-          Votre niveau d'activité et votre climat influencent vos besoins en hydratation
+          Votre niveau d&apos;activité et votre climat influencent vos besoins en hydratation
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-8">
         <div className="space-y-4">
-          <Label htmlFor="activity-level">Niveau d'activité</Label>
+          <Label htmlFor="activity-level">Niveau d&apos;activité</Label>
           <Select 
             value={activityLevel || ''} 
             onValueChange={(value) => setUserData({ activityLevel: value as ActivityLevel })}
@@ -31,7 +31,7 @@ export default function ActivityClimateStep() {
               <SelectValue placeholder="Sélectionner un niveau d'activité" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="sedentary">Sédentaire (peu ou pas d'exercice)</SelectItem>
+              <SelectItem value="sedentary">Sédentaire (peu ou pas d&apos;exercice)</SelectItem>
               <SelectItem value="light">Légèrement actif (exercice léger)</SelectItem>
               <SelectItem value="moderate">Modérément actif (exercice modéré)</SelectItem>
               <SelectItem value="active">Très actif (exercice intense)</SelectItem>

@@ -3,18 +3,20 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "./theme-provider";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { Metadata, Viewport } from "next";
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "e-sotro - Restez hydraté",
   description: "Application de rappel d'hydratation personnalisée",
   manifest: "/manifest.json",
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({

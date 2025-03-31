@@ -7,11 +7,9 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  CardFooter,
 } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Droplet, GlassWater, ChevronRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { Droplet, GlassWater } from "lucide-react";
 import { useEffect } from "react";
 
 export default function FinalStep() {
@@ -107,7 +105,7 @@ export default function FinalStep() {
         </motion.div>
         <CardTitle className="text-2xl">Félicitations !</CardTitle>
         <CardDescription className="text-base">
-          Votre profil d'hydratation est prêt
+          Votre profil d&apos;hydratation est prêt
         </CardDescription>
       </CardHeader>
 
@@ -147,7 +145,7 @@ export default function FinalStep() {
           </p>
 
           <p className="text-sm">
-            Commencez dès maintenant à suivre votre consommation d'eau pour
+            Commencez dès maintenant à suivre votre consommation d&apos;eau pour
             améliorer votre santé et votre bien-être.
           </p>
         </motion.div>

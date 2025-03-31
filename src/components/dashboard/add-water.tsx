@@ -67,17 +67,17 @@ export const AddWater = ({ selectedPreset, setSelectedPreset }) => {
         <div className="absolute inset-0 bg-gray-200 bg-opacity-70 dark:bg-gray-800 dark:bg-opacity-80 flex flex-col items-center justify-center z-10 rounded-lg">
           <CheckCircle className="h-12 w-12 text-green-500 mb-2" />
           <p className="font-medium text-gray-800 dark:text-gray-200">
-            Objectif atteint pour aujourd'hui!
+            Objectif atteint pour aujourd&apos;hui!
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            N'abusez pas de l'eau
+            N&apos;abusez pas de l&apos;eau
           </p>
         </div>
       )}
       <CardHeader>
         <CardTitle className="text-lg">Ajout rapide</CardTitle>
         <CardDescription>
-          Ajoutez rapidement de l'eau à votre suivi quotidien
+          Ajoutez rapidement de l&apos;eau à votre suivi quotidien
         </CardDescription>
       </CardHeader>
       <CardContent>
