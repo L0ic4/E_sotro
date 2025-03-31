@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useUserStore } from "@/store/user-store";
 import { Droplets } from "lucide-react";
 import OnboardingFlow from "../components/onboarding/onboarding-flow";
+import LoadingScreen from "@/components/loading/loading";
 
 export default function Home() {
   const router = useRouter();
@@ -26,18 +27,7 @@ export default function Home() {
   }, [hasCompletedOnboarding, router]);
 
   if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center h-screen">
-        <motion.div
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <Droplets size={64} className="text-water-500" />
-        </motion.div>
-        <h1 className="mt-4 text-2xl font-bold text-center">e-sotro</h1>
-        <p className="text-muted-foreground text-center">Chargement...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (hasCompletedOnboarding) {
