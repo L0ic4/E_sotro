@@ -5,8 +5,9 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "@/store/user-store";
 import { Droplets } from "lucide-react";
-import OnboardingFlow from "../components/onboarding/onboarding-flow";
+import OnboardingFlow from "../../components/onboarding/onboarding-flow";
 import LoadingScreen from "@/components/loading/loading";
+import { StatusBar, Style } from "@capacitor/status-bar";
 
 export default function Home() {
   const router = useRouter();
@@ -22,6 +23,16 @@ export default function Home() {
       }
       setIsLoading(false);
     }, 1000);
+    const setupStatusBar = async () => {
+      try {
+        await StatusBar.hide();
+        // Or hide it completely:
+        // await StatusBar.hide();
+      } catch (err) {
+        // Web fallback or error handling
+      }
+    };
+    setupStatusBar();
 
     return () => clearTimeout(timer);
   }, [hasCompletedOnboarding, router]);

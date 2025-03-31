@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    --app-height: 100%;
     --background: 210 40% 98%;
     --foreground: 210 40% 10%;
 
@@ -234,4 +235,14 @@
 body {
   -ms-overflow-style: none; /* IE/Edge */
   scrollbar-width: none; /* Firefox */
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  height: var(--app-height);
 }

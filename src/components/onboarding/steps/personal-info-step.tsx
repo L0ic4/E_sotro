@@ -11,7 +11,7 @@ export default function PersonalInfoStep() {
   const { weight, age, gender, height, setUserData } = useUserStore();
   
   return (
-    <Card className="border-none shadow-none">
+    <Card className="border-none shadow-none ">
       <CardHeader className="text-center">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-water-100 dark:bg-water-900">
           <UserIcon className="h-6 w-6 text-water-500" />
