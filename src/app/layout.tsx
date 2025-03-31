@@ -1,4 +1,3 @@
-import React from 'react';
 import { Inter } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from './theme-provider';
@@ -9,7 +8,7 @@ import { Toaster } from '@/components/ui/sonner';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
-  title: 'HydraRemind - Restez hydraté',
+  title: 'e-sotro - Restez hydraté',
   description: 'Application de rappel d\'hydratation personnalisée',
   manifest: '/manifest.json',
   viewport: {
@@ -38,7 +37,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="container px-4 py-6 mx-auto h-full max-w-md">
+          <main className="container px-4 py-6 mx-auto h-full max-w-md overflow-auto scrollbar-hide">
             {children}
           </main>
           <Toaster />

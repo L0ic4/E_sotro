@@ -108,56 +108,58 @@ export default function OnboardingFlow() {
 
   return (
     <div className="flex flex-col h-full">
-      {/* Indicateur de progression */}
-      <div className="w-full mb-8">
-        <div className="flex justify-between mb-2">
+    {/* Indicateur de progression - Centré */}
+    <div className="w-full mb-8 flex flex-col items-center">
+      <div className="flex justify-center w-full mb-2">
+        <div className="flex w-full max-w-md">
           {Array.from({ length: totalSteps }).map((_, index) => (
             <div
               key={index}
-              className={`w-full h-1 mx-1 rounded-full ${
+              className={`flex-1 h-1 mx-1 rounded-full ${
                 index <= currentStep
-                  ? "bg-water-500"
-                  : "bg-gray-200 dark:bg-gray-700"
+                  ? "bg-blue-400"
+                  : "bg-gray-600 dark:bg-blue-100"
               }`}
             />
           ))}
         </div>
-        <p className="text-sm text-center text-muted-foreground">
-          Étape {currentStep + 1} sur {totalSteps}
-        </p>
       </div>
-
-      {/* Contenu de l'étape actuelle */}
-      <div className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentStep}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            variants={pageVariants}
-            transition={{ duration: 0.3 }}
-            className="h-full"
-          >
-            {renderStep()}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Boutons de navigation */}
-      <div className="flex justify-between mt-8">
-        <Button
-          variant="outline"
-          onClick={handlePrevious}
-          disabled={currentStep === 0}
-        >
-          Précédent
-        </Button>
-
-        <Button onClick={handleNext}>
-          {currentStep === totalSteps - 1 ? "Terminer" : "Suivant"}
-        </Button>
-      </div>
+      <p className="text-sm text-center text-muted-foreground">
+        Étape {currentStep + 1} sur {totalSteps}
+      </p>
     </div>
+  
+    {/* Contenu de l'étape actuelle */}
+    <div className="flex-1">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentStep}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          variants={pageVariants}
+          transition={{ duration: 0.3 }}
+          className="h-full"
+        >
+          {renderStep()}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  
+    {/* Boutons de navigation */}
+    <div className="flex justify-between mt-8">
+      <Button
+        variant="outline"
+        onClick={handlePrevious}
+        disabled={currentStep === 0}
+      >
+        Précédent
+      </Button>
+  
+      <Button onClick={handleNext}>
+        {currentStep === totalSteps - 1 ? "Terminer" : "Suivant"}
+      </Button>
+    </div>
+  </div>
   );
 }

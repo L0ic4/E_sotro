@@ -4,14 +4,19 @@ import { useUserStore } from "@/store/user-store";
 import {
   Card,
   CardDescription,
+  CardContent,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Droplet, GlassWater } from "lucide-react";
+import { Droplet, GlassWater, ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function FinalStep() {
   const { dailyWaterGoal, weight, activityLevel, climate } = useUserStore();
+  const router = useRouter();
 
   // Animation de goutte d'eau
   const dropVariants = {
@@ -62,6 +67,10 @@ export default function FinalStep() {
     }
   };
 
+  const handleContinue = () => {
+    router.push("/dashboard");
+  };
+
   return (
     <Card className="border-none shadow-none text-center">
       <CardHeader>
@@ -96,11 +105,8 @@ export default function FinalStep() {
           Votre profil d'hydratation est prêt
         </CardDescription>
       </CardHeader>
-    </Card>
-  );
-}
-{
-  /* <CardContent className="space-y-6">
+
+      <CardContent className="space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -117,7 +123,7 @@ export default function FinalStep() {
             Basé sur vos données personnelles
           </p>
         </motion.div>
-        
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -125,13 +131,22 @@ export default function FinalStep() {
           className="text-left space-y-2"
         >
           <p className="text-sm text-muted-foreground">
-            <strong>Profil :</strong> {weight} kg, {getActivityLabel(activityLevel)}, climat {getClimateLabel(climate)}
+            <strong>Profil :</strong> {weight} kg,{" "}
+            {getActivityLabel(activityLevel)}, climat {getClimateLabel(climate)}
           </p>
-          
+
           <p className="text-sm">
-            Nous vous enverrons des rappels pour vous aider à atteindre cet objectif.
-            Vous pourrez ajuster tous ces paramètres dans les réglages.
+            Nous vous enverrons des rappels pour vous aider à atteindre cet
+            objectif. Vous pourrez ajuster tous ces paramètres dans les
+            réglages.
           </p>
-          
-          <p className="text-sm font */
+
+          <p className="text-sm">
+            Commencez dès maintenant à suivre votre consommation d'eau pour
+            améliorer votre santé et votre bien-être.
+          </p>
+        </motion.div>
+      </CardContent>
+    </Card>
+  );
 }

@@ -112,7 +112,7 @@ export default function NotificationsStep() {
             </p>
           </div>
 
-          <div className="flex items-center justify-between">
+          {/* <div className="flex items-center justify-between">
             <div>
               <Label htmlFor="quiet-hours" className="text-base">
                 Ne pas déranger
@@ -122,7 +122,7 @@ export default function NotificationsStep() {
               </p>
             </div>
             <Switch id="quiet-hours" checked={true} disabled />
-          </div>
+          </div> */}
         </div>
       </CardContent>
     </Card>

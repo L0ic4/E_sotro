@@ -34,7 +34,7 @@ export default function Home() {
         >
           <Droplets size={64} className="text-water-500" />
         </motion.div>
-        <h1 className="mt-4 text-2xl font-bold text-center">HydraRemind</h1>
+        <h1 className="mt-4 text-2xl font-bold text-center">e-sotro</h1>
         <p className="text-muted-foreground text-center">Chargement...</p>
       </div>
     );
@@ -54,7 +54,7 @@ export default function Home() {
           className="inline-block"
         >
           <Droplets size={48} className="mx-auto text-water-500" />
-          <h1 className="mt-2 text-3xl font-bold">HydraRemind</h1>
+          <h1 className="mt-2 text-3xl font-bold">e-sotro</h1>
           <p className="mt-1 text-muted-foreground">
             Restez hydraté, restez en bonne santé
           </p>
