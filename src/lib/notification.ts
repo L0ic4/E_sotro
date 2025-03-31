@@ -70,12 +70,12 @@ export const NotificationsService = {
           scheduledTime.setHours(hour);
           scheduledTime.setMinutes(i * intervalMinutes);
           
-          // S'assurer que la notification est dans le futur
+          // S'assurer que la notification est dans le future
           if (scheduledTime <= now) continue;
           
           notifications.push({
             id: hour * 100 + i,
-            title: 'HydraRemind',
+            title: 'e-sotro',
             body: message,
             schedule: {
               at: scheduledTime,

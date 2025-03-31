@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.hydraremind.app',
-  appName: 'HydraRemind',
+  appId: 'com.e.sotro.app',
+  appName: 'e-sotro',
   webDir: 'out',
   server: {
     androidScheme: 'https'

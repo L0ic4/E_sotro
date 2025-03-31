@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 import { StorageService } from "../lib/storage";
 
 export type ActivityLevel =
@@ -115,7 +115,7 @@ export const useUserStore = create<UserState>()(
     }),
     {
       name: "hydra-remind-user",
-      storage: StorageService,
+      storage: createJSONStorage(() => StorageService),
     }
   )
 );

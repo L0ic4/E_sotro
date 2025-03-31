@@ -15,7 +15,7 @@ const LoadingScreen = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen px-4 bg-gray-50 dark:bg-gray-900">
+    <div className="flex flex-col items-center justify-center h-screen">
       <motion.div
         animate={{ scale: [1, 1.1, 1] }}
         transition={{ duration: 1.5, repeat: Infinity }}
@@ -34,7 +34,7 @@ const LoadingScreen = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        className="max-w-md"
+        className="max-w-md w-full px-4"
       >
         <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
           <p className="text-sm text-gray-700 dark:text-gray-200 text-center italic">
