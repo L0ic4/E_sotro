@@ -9,14 +9,23 @@ import {
   CardTitle,
   CardFooter,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Droplet, GlassWater, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function FinalStep() {
-  const { dailyWaterGoal, weight, activityLevel, climate } = useUserStore();
-  const router = useRouter();
+  const {
+    dailyWaterGoal,
+    weight,
+    activityLevel,
+    climate,
+    calculateDailyWaterGoal,
+  } = useUserStore();
+
+  useEffect(() => {
+    calculateDailyWaterGoal();
+  }, [calculateDailyWaterGoal]);
 
   // Animation de goutte d'eau
   const dropVariants = {
@@ -65,10 +74,6 @@ export default function FinalStep() {
       default:
         return "";
     }
-  };
-
-  const handleContinue = () => {
-    router.push("/dashboard");
   };
 
   return (

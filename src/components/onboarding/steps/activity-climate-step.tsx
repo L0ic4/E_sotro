@@ -32,10 +32,10 @@ export default function ActivityClimateStep() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="sedentary">Sédentaire (peu ou pas d'exercice)</SelectItem>
-              <SelectItem value="light">Légèrement actif (exercice léger 1-3j/sem)</SelectItem>
-              <SelectItem value="moderate">Modérément actif (exercice modéré 3-5j/sem)</SelectItem>
-              <SelectItem value="active">Très actif (exercice intense 6-7j/sem)</SelectItem>
-              <SelectItem value="very-active">Extrêmement actif (exercice très intense, travail physique)</SelectItem>
+              <SelectItem value="light">Légèrement actif (exercice léger)</SelectItem>
+              <SelectItem value="moderate">Modérément actif (exercice modéré)</SelectItem>
+              <SelectItem value="active">Très actif (exercice intense)</SelectItem>
+              <SelectItem value="very-active">Extrêmement actif (exercice très intense)</SelectItem>
             </SelectContent>
           </Select>
           <p className="text-sm text-muted-foreground">
@@ -56,10 +56,10 @@ export default function ActivityClimateStep() {
               <SelectValue placeholder="Sélectionner votre climat" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="cold">Froid (régulièrement en dessous de 10°C)</SelectItem>
+              <SelectItem value="cold">Froid (en dessous de 10°C)</SelectItem>
               <SelectItem value="moderate">Modéré (entre 10°C et 25°C)</SelectItem>
-              <SelectItem value="hot">Chaud (régulièrement au-dessus de 25°C)</SelectItem>
-              <SelectItem value="very-hot">Très chaud (régulièrement au-dessus de 30°C)</SelectItem>
+              <SelectItem value="hot">Chaud (au-dessus de 25°C)</SelectItem>
+              <SelectItem value="very-hot">Très chaud (au-dessus de 30°C)</SelectItem>
             </SelectContent>
           </Select>
           <p className="text-sm text-muted-foreground">

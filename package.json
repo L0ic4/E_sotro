@@ -16,6 +16,7 @@
   "dependencies": {
     "@capacitor/android": "^7.1.0",
     "@capacitor/core": "^7.1.0",
+    "@capacitor/haptics": "^7.0.0",
     "@capacitor/ios": "^7.1.0",
     "@capacitor/local-notifications": "^7.0.0",
     "@capacitor/storage": "^1.2.5",

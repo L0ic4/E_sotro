@@ -1,5 +1,6 @@
 "use client";
 
+import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { useEffect, useState } from "react";
 import { useUserStore } from "@/store/user-store";
 import { useHydrationStore, HydrationEntry } from "@/store/hydration-store";
@@ -30,27 +31,15 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import {
-  Activity,
-  Calendar,
-  ChevronDown,
-  Droplet,
-  Droplets,
-  GlassWater,
-  History,
-  MoreVertical,
-  Settings,
-  Trash2,
-} from "lucide-react";
+import { Activity, Calendar, GlassWater, History, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { AddWater } from "@/components/dashboard/add-water";
 
 export default function Dashboard() {
   const { dailyWaterGoal } = useUserStore();
   const {
     todayEntries,
     todayTotal,
-    presetAmounts,
-    addEntry,
     removeEntry,
     getProgress,
     history,
@@ -85,26 +74,6 @@ export default function Dashboard() {
         amount: day.totalAmount / 1000, // Convertir en litres
         date: day.date,
       };
-    });
-  };
-
-  // Ajouter une entrée d'eau
-  const handleAddWater = (amount: number) => {
-    addEntry(amount);
-    setSelectedPreset(null);
-
-    toast.success("Hydratation ajoutée !", {
-      description: `${amount} ml ajoutés à votre suivi.`,
-      action: {
-        label: "Annuler",
-        onClick: () => {
-          // Annuler la dernière entrée
-          const lastEntry = useHydrationStore
-            .getState()
-            .todayEntries.slice(-1)[0];
-          if (lastEntry) removeEntry(lastEntry.id);
-        },
-      },
     });
   };
 
@@ -194,57 +163,10 @@ export default function Dashboard() {
         </CardContent>
       </Card>
 
-      {/* Ajout rapide */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">Ajout rapide</CardTitle>
-          <CardDescription>
-            Ajoutez rapidement de l'eau à votre suivi quotidien
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-4 gap-3">
-            {presetAmounts.map((amount) => (
-              <Button
-                key={amount}
-                variant={selectedPreset === amount ? "default" : "outline"}
-                className="h-16 flex flex-col gap-1"
-                onClick={() => setSelectedPreset(amount)}
-              >
-                <Droplet className="h-4 w-4" />
-                <span>{amount} ml</span>
-              </Button>
-            ))}
-          </div>
-        </CardContent>
-        <CardFooter className="flex justify-between">
-          <Button variant="outline" className="w-1/3">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <div className="flex items-center justify-center w-full">
-                  <span>Type</span>
-                  <ChevronDown className="ml-2 h-4 w-4" />
-                </div>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem>Eau</DropdownMenuItem>
-                <DropdownMenuItem>Thé</DropdownMenuItem>
-                <DropdownMenuItem>Café</DropdownMenuItem>
-                <DropdownMenuItem>Jus</DropdownMenuItem>
-                <DropdownMenuItem>Autre</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </Button>
-          <Button
-            className="w-2/3 bg-blue-500 hover:bg-blue-600"
-            disabled={!selectedPreset}
-            onClick={() => selectedPreset && handleAddWater(selectedPreset)}
-          >
-            <Droplets className="mr-2 h-4 w-4" />
-            Ajouter
-          </Button>
-        </CardFooter>
-      </Card>
+      <AddWater
+        selectedPreset={selectedPreset}
+        setSelectedPreset={setSelectedPreset}
+      />
 
       {/* Tabs pour l'historique et les stats */}
       <Tabs defaultValue="today">

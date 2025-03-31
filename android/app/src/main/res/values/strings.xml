@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">HydraRemind</string>
-    <string name="title_activity_main">HydraRemind</string>
-    <string name="package_name">com.hydraremind.app</string>
-    <string name="custom_url_scheme">com.hydraremind.app</string>
+    <string name="app_name">e-sotro</string>
+    <string name="title_activity_main">e-sotro</string>
+    <string name="package_name">com.e.sotro.app</string>
+    <string name="custom_url_scheme">com.e.sotro.app</string>
 </resources>

@@ -1,4 +1,4 @@
-package com.hydraremind.app;
+package com.e.sotro.app;
 
 import com.getcapacitor.BridgeActivity;
 
