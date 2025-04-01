@@ -22,7 +22,7 @@ export default function Home() {
         router.push("/dashboard");
       }
       setIsLoading(false);
-    }, 1000);
+    }, 2000);
     const setupStatusBar = async () => {
       try {
         await StatusBar.hide();

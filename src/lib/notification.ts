@@ -113,7 +113,7 @@ export const NotificationsService = {
     if (!isNative()) return;
     
     try {
-      await LocalNotifications.cancelAll();
+      await LocalNotifications.cancel({ notifications: [] });
     } catch (error) {
       console.error('Error canceling notifications:', error);
     }

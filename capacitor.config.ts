@@ -9,9 +9,9 @@ const config: CapacitorConfig = {
   },
   plugins: {
     LocalNotifications: {
-      smallIcon: "ic_stat_icon_config_sample",
+      smallIcon: "ic_notification",
       iconColor: "#488AFF",
-      sound: "beep.wav",
+      sound: "custom_sound.mp3",
     },
     SplashScreen: {
       launchShowDuration: 0,
